@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1070712559399",
+    "project_id": "dessert-app-578e0",
+    "storage_bucket": "dessert-app-578e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070712559399:android:4f9e93d290124dd3af3b02",
+        "android_client_info": {
+          "package_name": "id.ac.binus.dessertapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1070712559399-dtd81g1tep32425lu5s7enmdrd334v31.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "id.ac.binus.dessertapp",
+            "certificate_hash": "d5f717296175f30172365db82d9da6af38e3ec9f"
+          }
+        },
+        {
+          "client_id": "1070712559399-0rqhb5t4brt6j70h1fgrosl7r7t4qk5o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAX6FEkLHmc-qYk0l_2SdgWjyMvZEVvFwM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1070712559399-0rqhb5t4brt6j70h1fgrosl7r7t4qk5o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
