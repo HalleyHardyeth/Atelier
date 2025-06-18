@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import id.ac.binus.dessertapp.R
 import id.ac.binus.dessertapp.model.Favorite
+import id.ac.binus.dessertapp.model.Recipe
 
 class FavoriteAdapter (private val items: List<Favorite>, private val onItemClick: (Favorite) -> Unit = {}, private val onFavoriteClick: (Favorite, position: Int) -> Unit) :
     RecyclerView.Adapter<FavoriteAdapter.FavoriteViewHolder>() {

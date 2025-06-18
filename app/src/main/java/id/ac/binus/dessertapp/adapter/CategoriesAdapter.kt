@@ -25,15 +25,6 @@ class CategoriesAdapter(private val items: List<Category>, private val onItemCli
         return CategoriesViewHolder(view)
     }
 
-//    override fun onBindViewHolder(holder: CategoriesViewHolder, position: Int) {
-//        val item = items[position]
-//        holder.textView.text = item.name
-//
-//        Glide.with(holder.itemView.context)
-//            .load(item.imageResId)
-//            .into(holder.imageView)
-//    }
-
     override fun onBindViewHolder(holder: CategoriesViewHolder, position: Int) {
         val item = items[position]
         holder.textView.text = item.name
@@ -41,7 +32,6 @@ class CategoriesAdapter(private val items: List<Category>, private val onItemCli
         val imageUrl = item.imageResId
 
         if (item.name == "All") {
-            // Load gambar lokal khusus untuk kategori All
             val context = holder.itemView.context
             val resId = context.resources.getIdentifier(item.imageResId, "drawable", context.packageName)
             holder.imageView.setImageResource(resId)
@@ -50,7 +40,6 @@ class CategoriesAdapter(private val items: List<Category>, private val onItemCli
                 .load(imageUrl)
                 .into(holder.imageView)
         } else {
-            // Jika tidak ada image, tampilkan gambar bendera berdasarkan category name (area)
             val context = holder.itemView.context
             val countryCode = getCountryCode(item.name)
 
@@ -63,7 +52,7 @@ class CategoriesAdapter(private val items: List<Category>, private val onItemCli
                     .load(resourceId)
                     .into(holder.imageView)
             } else {
-                holder.imageView.setImageResource(R.drawable.user_1) // fallback image
+                holder.imageView.setImageResource(R.drawable.user_1)
             }
         }
 

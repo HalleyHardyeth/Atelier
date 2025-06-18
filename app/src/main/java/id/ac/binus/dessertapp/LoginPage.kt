@@ -59,10 +59,8 @@ class LoginPage : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_login_page)
 
-        // Initialize Firebase
         auth = FirebaseAuth.getInstance()
 
-        // Setup views
         val tvUsername = findViewById<TextView>(R.id.tvUsername)
         val tvPassword = findViewById<TextView>(R.id.tvPassword)
         val btnLogin = findViewById<AppCompatButton>(R.id.btnLogin)
@@ -79,12 +77,10 @@ class LoginPage : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Set colored asterisks or links
         setColoredText(tvUsername, "Username*", "*")
         setColoredText(tvPassword, "Password*", "*")
         setColoredText(txtSignUp, "Didn’t have an account? Register Here!", "Register Here!")
 
-        // Handle Email/Password Login
         btnLogin.setOnClickListener {
             val username = edtUsername.text.toString()
             val password = edtPassword.text.toString()
@@ -103,7 +99,6 @@ class LoginPage : AppCompatActivity() {
                     Toast.makeText(this, "Password must be at least 8 characters", Toast.LENGTH_SHORT).show()
                 }
                 else -> {
-                    // Ambil email berdasarkan username dari Firestore
                     db.collection("users")
                         .whereEqualTo("username", username)
                         .get()
@@ -169,13 +164,12 @@ class LoginPage : AppCompatActivity() {
                 }
         }
 
-        // Google Sign-In setup
         oneTapClient = Identity.getSignInClient(this)
         signInRequest = BeginSignInRequest.builder()
             .setGoogleIdTokenRequestOptions(
                 BeginSignInRequest.GoogleIdTokenRequestOptions.builder()
                     .setSupported(true)
-                    .setServerClientId(getString(R.string.default_web_client_id)) // from google-services.json
+                    .setServerClientId(getString(R.string.default_web_client_id))
                     .setFilterByAuthorizedAccounts(false)
                     .build()
             )

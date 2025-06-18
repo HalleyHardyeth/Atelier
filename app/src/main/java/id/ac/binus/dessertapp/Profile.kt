@@ -17,6 +17,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import id.ac.binus.dessertapp.adapter.FavoriteAdapter
 import id.ac.binus.dessertapp.model.Favorite
+import id.ac.binus.dessertapp.model.Ingredients
+import id.ac.binus.dessertapp.model.Recipe
 
 class Profile : AppCompatActivity() {
     private var favoriteList: MutableList<Favorite> = mutableListOf()

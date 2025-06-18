@@ -82,7 +82,7 @@ class RecipePage : AppCompatActivity() {
                 if (document.exists()) {
                     favRef.delete().addOnSuccessListener {
                         recipe.isFavorite = false
-                        adapter.notifyDataSetChanged() // refresh
+                        adapter.notifyDataSetChanged()
                     }
                 } else {
                     val favorite = hashMapOf(
@@ -146,7 +146,6 @@ class RecipePage : AppCompatActivity() {
                                     fetchedRecipes.add(recipe)
                                 }
 
-                                // Cek apakah sudah selesai semua
                                 if (fetchedRecipes.size == meals.length() || i == meals.length() - 1) {
                                     if (user != null) {
                                         db.collection("favorite").document(user.uid).collection("recipes")
@@ -232,7 +231,6 @@ class RecipePage : AppCompatActivity() {
                                     fetchedRecipes.add(recipe)
                                 }
 
-                                // Cek apakah ini item terakhir untuk render
                                 if (fetchedRecipes.size == meals.length() || i == meals.length() - 1) {
                                     if (user != null) {
                                         db.collection("favorite").document(user.uid).collection("recipes")

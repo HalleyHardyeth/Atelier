@@ -45,20 +45,6 @@
                     app:layout_constraintStart_toStartOf= "parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-<!--                <ImageView-->
-<!--                    android:id="@+id/favBtn"-->
-<!--                    android:layout_width="40dp"-->
-<!--                    android:layout_height="40dp"-->
-<!--                    android:layout_marginRight="16dp"-->
-<!--                    android:layout_marginTop="35dp"-->
-<!--                    android:background="@drawable/rounded_button"-->
-<!--                    android:src="@drawable/favorite2"-->
-<!--                    android:padding="7dp"-->
-<!--                    android:layout_gravity="top|end"-->
-<!--                    android:contentDescription="Bookmark"-->
-<!--                    app:layout_constraintEnd_toEndOf="parent"-->
-<!--                    app:layout_constraintTop_toTopOf="parent"/>-->
-
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/curveBg"
                     android:layout_width="match_parent"

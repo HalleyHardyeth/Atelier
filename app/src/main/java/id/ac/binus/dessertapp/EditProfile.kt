@@ -45,7 +45,6 @@ class EditProfile : AppCompatActivity() {
         val user = auth.currentUser ?: return
         val uid = user.uid
 
-        // Load user data
         db.collection("users").document(uid).get()
             .addOnSuccessListener { document ->
                 val username = document.getString("username") ?: "User"
@@ -62,10 +61,8 @@ class EditProfile : AppCompatActivity() {
                 }
             }
 
-        // Back button
         ivBack.setOnClickListener { finish() }
 
-        // Image picker
         imagePickerLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
@@ -88,7 +85,6 @@ class EditProfile : AppCompatActivity() {
             }
         }
 
-        // Change image button
         tvChange.setOnClickListener {
             val intent = Intent(Intent.ACTION_PICK).apply {
                 type = "image/*"
@@ -96,7 +92,6 @@ class EditProfile : AppCompatActivity() {
             imagePickerLauncher.launch(intent)
         }
 
-        // Save profile changes
         btnSave.setOnClickListener {
             val newUsername = edtUsername.text.toString().trim()
             val newEmail = edtEmail.text.toString().trim()

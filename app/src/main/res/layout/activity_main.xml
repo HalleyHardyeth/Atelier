@@ -147,22 +147,6 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
-<!--                <TextView-->
-<!--                    android:id="@+id/seeAll"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:gravity="center_vertical"-->
-<!--                    android:text="See All"-->
-<!--                    android:textColor="@color/main"-->
-<!--                    android:textSize="16sp"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:layout_marginEnd="16dp"-->
-<!--                    android:paddingLeft="10dp"-->
-<!--                    android:paddingRight="10dp"-->
-<!--                    android:paddingTop="5dp"-->
-<!--                    android:paddingBottom="5dp"-->
-<!--                    android:background="@drawable/pink_transparant_bg" />-->
-
             </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerRecipe"

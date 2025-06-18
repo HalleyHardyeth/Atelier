@@ -25,15 +25,6 @@ class CategoryAdapter(private val items: MutableList<Category>, private val onIt
         return CategoryViewHolder(view)
     }
 
-//    override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) {
-//        val item = items[position]
-//        holder.textView.text = item.name
-//
-//        Glide.with(holder.itemView.context)
-//            .load(item.imageResId)
-//            .into(holder.imageView)
-//    }
-
     override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) {
         val item = items[position]
         holder.textView.text = item.name
@@ -41,7 +32,6 @@ class CategoryAdapter(private val items: MutableList<Category>, private val onIt
         val imageUrl = item.imageResId
 
         if (item.name == "All") {
-            // Load gambar lokal khusus untuk kategori All
             val context = holder.itemView.context
             val resId = context.resources.getIdentifier(item.imageResId, "drawable", context.packageName)
             holder.imageView.setImageResource(resId)
@@ -50,7 +40,6 @@ class CategoryAdapter(private val items: MutableList<Category>, private val onIt
                 .load(imageUrl)
                 .into(holder.imageView)
         } else {
-            // Jika tidak ada image, tampilkan gambar bendera berdasarkan category name (area)
             val context = holder.itemView.context
             val countryCode = CountryUtil.getCountryCode(item.name)
 
@@ -71,12 +60,6 @@ class CategoryAdapter(private val items: MutableList<Category>, private val onIt
             onItemClick(item.name)
         }
     }
-
-//    fun updateList(newList: List<Category>) {
-//        items.clear()
-//        items.addAll(newList)
-//        notifyDataSetChanged()
-//    }
 
     override fun getItemCount() = items.size
 }

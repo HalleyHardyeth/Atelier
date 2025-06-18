@@ -14,6 +14,8 @@ import com.google.firebase.firestore.FirebaseFirestore
 import id.ac.binus.dessertapp.R
 import id.ac.binus.dessertapp.adapter.FavoriteAdapter
 import id.ac.binus.dessertapp.model.Favorite
+import id.ac.binus.dessertapp.model.Ingredients
+import id.ac.binus.dessertapp.model.Recipe
 
 class FavoritePage : AppCompatActivity() {
     private var favoriteList: MutableList<Favorite> = mutableListOf()
@@ -33,11 +35,13 @@ class FavoritePage : AppCompatActivity() {
 
         recyclerView.layoutManager = GridLayoutManager(this, 2)
         adapter = FavoriteAdapter(favoriteList,
-            onItemClick = { /* arah ke detail jika mau */ },
+            onItemClick =  {
+            },
             onFavoriteClick = { fav, pos ->
                 deleteFavorite(fav, pos)
             }
         )
+
         recyclerView.adapter = adapter
 
         ivBack.setOnClickListener {
@@ -105,7 +109,8 @@ class FavoritePage : AppCompatActivity() {
                 "category" to fav.category,
                 "rating" to fav.rating,
                 "duration" to fav.duration,
-                "image" to fav.imageResId
+                "image" to fav.imageResId,
+
             ))
             .addOnSuccessListener {
                 favoriteList.add(recentlyDeletedPosition, fav)
@@ -115,4 +120,5 @@ class FavoritePage : AppCompatActivity() {
                 Toast.makeText(this, "Failed to undo", Toast.LENGTH_SHORT).show()
             }
     }
+
 }

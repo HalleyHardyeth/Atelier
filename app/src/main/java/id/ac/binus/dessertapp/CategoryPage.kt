@@ -43,7 +43,7 @@ class CategoryPage : AppCompatActivity() {
         val jsonObjectRequest = JsonObjectRequest(Request.Method.GET, url, null,
             { response ->
 
-                val allCategory = Category(name = "All", imageResId = "allrecipe") // image kosong, bisa diisi icon lokal
+                val allCategory = Category(name = "All", imageResId = "allrecipe")
                 categoryList.add(allCategory)
 
                 val areas = response.getJSONArray("meals")
@@ -53,7 +53,6 @@ class CategoryPage : AppCompatActivity() {
                     val areaObj = areas.getJSONObject(i)
                     val name = areaObj.getString("strArea")
 
-                    // Hanya tambahkan area yang ada di daftar allowedAreas
                     if (name in allowedAreas) {
                         val countryCode = getCountryCode(name).lowercase()
                         val imageResId = "https://flagcdn.com/w320/$countryCode.png"

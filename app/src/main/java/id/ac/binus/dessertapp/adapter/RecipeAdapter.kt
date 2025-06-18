@@ -39,9 +39,6 @@ class RecipeAdapter(private val items: List<Recipe>, private val onItemClick: (R
             .load(item.imageResId)
             .into(holder.ivRecipe)
 
-//        holder.itemView.setOnClickListener {
-//            onItemClick(item)
-//        }
 
         if (item.isFavorite) {
             holder.tvFav.setBackgroundResource(R.drawable.fav_red)

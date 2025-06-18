@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
                 searchRunnable = Runnable {
                     fetchRecipes(keyword, recipeList, adapter2)
                 }
-                handler.postDelayed(searchRunnable!!, 500) // tunggu 500ms
+                handler.postDelayed(searchRunnable!!, 500)
             }
 
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -297,7 +297,7 @@ class MainActivity : AppCompatActivity() {
                 if (document.exists()) {
                     favRef.delete().addOnSuccessListener {
                         recipe.isFavorite = false
-                        adapter2.notifyDataSetChanged() // refresh
+                        adapter2.notifyDataSetChanged()
                     }
                 } else {
                     val favorite = hashMapOf(
@@ -324,7 +324,7 @@ private fun fetchCategories(categoryList: MutableList<Category>, adapter: Catego
         { response ->
             categoryList.clear()
 
-            val allCategory = Category(name = "All", imageResId = "allrecipe") // image kosong, bisa diisi icon lokal
+            val allCategory = Category(name = "All", imageResId = "allrecipe")
             categoryList.add(allCategory)
 
             val areas = response.getJSONArray("meals")
@@ -334,7 +334,6 @@ private fun fetchCategories(categoryList: MutableList<Category>, adapter: Catego
                 val areaObj = areas.getJSONObject(i)
                 val name = areaObj.getString("strArea")
 
-                // Hanya tambahkan area yang ada di daftar allowedAreas
                 if (name in allowedAreas) {
                     val countryCode = getCountryCode(name).lowercase()
                     val imageResId = "https://flagcdn.com/w320/$countryCode.png"
@@ -406,7 +405,6 @@ private fun fetchCategories(categoryList: MutableList<Category>, adapter: Catego
                                     fetchedRecipes.add(recipe)
                                 }
 
-                                // Cek apakah ini item terakhir untuk render
                                 if (fetchedRecipes.size == meals.length() || i == meals.length() - 1) {
                                     if (user != null) {
                                         db.collection("favorite").document(user.uid).collection("recipes")
